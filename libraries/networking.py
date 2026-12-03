@@ -2,7 +2,7 @@ import os
 from . import cmd_handler as cmd
 
 def download(url: str, path=None):
-    if cmd.run_shell("wget") == 404:
+    if cmd.run_shell("wget") == FileNotFoundError:
         print("Falling back to curl: wget not in PATH")
         curl_download(url, path)
     else:
