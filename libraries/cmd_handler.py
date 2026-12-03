@@ -5,6 +5,6 @@ def run_shell(cmd: str):
     try:
         result = subprocess.run(command, capture_output=True, text=True)
     except FileNotFoundError:
-        return 404
+        result = FileNotFoundError
     else:
         return result

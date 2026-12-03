@@ -1,8 +1,8 @@
-from cmd_handler import run_shell
 import os
+from . import cmd_handler as cmd
 
 def download(url: str, path=None):
-    if run_shell("wget") == 404:
+    if cmd.run_shell("wget") == 404:
         print("Falling back to curl: wget not in PATH")
         curl_download(url, path)
     else:
@@ -10,9 +10,9 @@ def download(url: str, path=None):
 
 def wget_download(url: str, path=None):
     if path != None:
-        wget = run_shell(f"wget -P {path} {url}")
+        wget = cmd.run_shell(f"wget -P {path} {url}")
     else:
-        wget = run_shell(f"wget {url}")
+        wget = cmd.run_shell(f"wget {url}")
         if "saved" in wget:
             print("download successful")
         else:
@@ -20,9 +20,9 @@ def wget_download(url: str, path=None):
 
 def curl_download(url: str, path=None):
     if path != None:
-        curl = run_shell(f"curl -L -o {path} {url}")
+        curl = cmd.run_shell(f"curl -L -o {path} {url}")
     else:
-        curl = run_shell(f"curl -L -O {url}")
+        curl = cmd.run_shell(f"curl -L -O {url}")
         filename = url.split("/")[-1]
         try:
             if os.path.getsize(filename) > 0:

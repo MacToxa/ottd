@@ -1,7 +1,19 @@
 [openttd]
 name = "openttd"
-url = "https://cdn.openttd.org/openttd-releases/{download_ver}/openttd-{download_ver}-linux-generic-amd64.tar.xz"
-filename = "openttd-{download_ver}-linux-generic-amd64.tar.xz"
-verified_vers = ["15.3", "14.1"]
+url_linux = "https://cdn.openttd.org/openttd-releases/{ver}/openttd-{ver}-linux-generic-amd64.tar.xz"
+filename_linux = "openttd-{ver}-linux-generic-amd64.tar.xz"
+url_darwin = "https://cdn.openttd.org/openttd-releases/{ver}/openttd-{ver}-macos-universal.zip"
+filename_darwin = "openttd-{ver}-macos-universal.zip"
+verified = ["15.3", "14.1"]
 
 [citymania]
+name = "citymania"
+url = "https://citymania.org/static/files/client/citymania-client-{ver}-linux-generic-amd64.tar.xz"
+filename = "citymania-client-{ver}-linux-generic-amd64.tar.xz"
+verified = []
+
+[jgrpp]
+name = "jgrpp"
+url = "https://github.com/JGRennison/OpenTTD-patches/releases/download/jgrpp-{ver}/openttd-jgrpp-{ver}-linux-generic-amd64.tar.xz"
+filename = "openttd-jgrpp-{ver}-linux-generic-amd64.tar.xz"
+verified = []
