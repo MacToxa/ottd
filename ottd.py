@@ -21,7 +21,7 @@ parser.add_argument("-V", "--versions", action="store_true", help="List installe
 parser.add_argument("-Vv", "--version", action="store_true", help="Show the version and feature information")
 parser.add_argument("-S", "--search", help="Fetch information on OpenTTD versions; use the repository-version format")
 parser.add_argument("-R", "--repositories", action="store_true", help="List the available repositories and the versions they contain for sure")
-parser.add_argument("--setup", action="store_true", help="Set up everything (Arch Linux only)")
+parser.add_argument("--setup", action="store_true", help="Set up everything")
 parser.add_argument("--update", action="store_true", help="Update everything")
 args = parser.parse_args()
 

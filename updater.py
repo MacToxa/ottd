@@ -10,7 +10,7 @@ soundfont_link = "https://github.com/mactoxa/ottd/raw/refs/heads/main/soundfont/
 soundfont_license_link = "https://github.com/mactoxa/ottd/raw/refs/heads/main/soundfont/LICENSE.txt"
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--setup", action="store_true", help="Set up everything (Arch Linux only)")
+parser.add_argument("--setup", action="store_true", help="Set up everything")
 parser.add_argument("--update", action="store_true", help="Update everything")
 args = parser.parse_args()
 
@@ -21,8 +21,7 @@ if args.setup:
         exit("OTTD: Failed to install timidity")
     
     if not os.path.exists(soundfont_path):
-        wget_download = str(subprocess.run(["wget", "-P", soundfont_dir, soundfont_link,], capture_output=True))
-        if "saved" in wget_download:
+        if net.download(soundfont_link, soundfont_dir):
             print("OTTD: Soundfont download successful")
         else:
             exit("OTTD: Soundfont download failed")
@@ -30,9 +29,7 @@ if args.setup:
         print("OTTD: Soundfont already exists")
     
     if not os.path.exists(soundfont_license_path):
-        wget_download = str(subprocess.run(["wget", "-P", soundfont_dir, soundfont_license_link], capture_output=True))
-
-        if "saved" in wget_download:
+        if net.download(soundfont_license_link, soundfont_license_path):
             print("OTTD: Soundfont license download successful")
         else:
             exit("OTTD: Soundfont license download failed")
