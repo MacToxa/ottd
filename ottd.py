@@ -106,7 +106,7 @@ elif args.download != None and f"{repo_name}-{download_ver}" in version_scan():
 
 if args.launch != None: # replace os.system with cmd.run_shell
     if platform.system().lower() == "linux":
-        os.system(f"{instance_dir}{args.launch}/openttd") # add support for adding arguments to openttd launches
+        print(cmd.run_shell(f"{instance_dir}{args.launch}/openttd")) # add support for adding arguments to openttd launches
     elif platform.system().lower() == "darwin":
         print(cmd.run_shell(f"{instance_dir}{args.launch}/OpenTTD.app")) # currently does not work because of mac permission shenanigans
 

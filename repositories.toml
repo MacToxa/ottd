@@ -8,12 +8,12 @@ verified = ["15.3", "14.1"]
 
 [citymania]
 name = "citymania"
-url = "https://citymania.org/static/files/client/citymania-client-{ver}-linux-generic-amd64.tar.xz"
-filename = "citymania-client-{ver}-linux-generic-amd64.tar.xz"
+url_linux = "https://citymania.org/static/files/client/citymania-client-{ver}-linux-generic-amd64.tar.xz"
+filename_linux = "citymania-client-{ver}-linux-generic-amd64.tar.xz"
 verified = []
 
 [jgrpp]
 name = "jgrpp"
-url = "https://github.com/JGRennison/OpenTTD-patches/releases/download/jgrpp-{ver}/openttd-jgrpp-{ver}-linux-generic-amd64.tar.xz"
-filename = "openttd-jgrpp-{ver}-linux-generic-amd64.tar.xz"
+url_linux = "https://github.com/JGRennison/OpenTTD-patches/releases/download/jgrpp-{ver}/openttd-jgrpp-{ver}-linux-generic-amd64.tar.xz"
+filename_linux = "openttd-jgrpp-{ver}-linux-generic-amd64.tar.xz"
 verified = []
