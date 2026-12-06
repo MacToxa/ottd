@@ -114,18 +114,40 @@ def download_openttd(): # add hash checking
     net.download(repo_url)
     if ".xz" in repo_filename:
         with tarfile.open(repo_filename, "r:xz") as downloaded_tar:
-            downloaded_tar.extractall(path=instance_dir)
-            print("untar successful")
-            os.remove(repo_filename)
-            print("deleting tar sucessful")
-            os.rename(f"{instance_dir}{repo_filename.strip(".tar.xz")}", f"{instance_dir}{repo_name}-{download_ver}")
-            print("folder rename successful")
+            dir = False
+            for file in downloaded_tar.getmembers():
+                if file.is_dir() and ".app" not in str(file):
+                    dir = True
+            if dir:
+                downloaded_tar.extractall(path=instance_dir)
+                print("untar successful")
+                os.remove(repo_filename)
+                print("deleting tar sucessful")
+                os.rename(f"{instance_dir}{repo_filename.strip(".tar.xz")}", f"{instance_dir}{repo_name}-{download_ver}")
+                print("folder rename successful")
+            else:
+                downloaded_tar.extractall(path=f"{instance_dir}{repo_name}-{download_ver}/")
+                print("untar successful")
+                os.remove(repo_filename)
+                print("deleting tar sucessful")
     elif ".zip" in repo_filename:
         with zipfile.ZipFile(repo_filename) as downloaded_zip:
-            downloaded_zip.extractall(path=f"{instance_dir}{repo_name}-{download_ver}/")
-            print("unzip successful")
-            os.remove(repo_filename)
-            print("deleting zip sucessful")
+            dir = False
+            for file in downloaded_zip.infolist():
+                if file.is_dir() and ".app" not in str(file):
+                    dir = True
+            if dir:
+                downloaded_zip.extractall(path=instance_dir)
+                print("unzip successful")
+                os.remove(repo_filename)
+                print("deleting zip sucessful")
+                os.rename(f"{instance_dir}{repo_filename.strip(".zip")}", f"{instance_dir}{repo_name}-{download_ver}")
+                print("folder rename successful")
+            else:
+                downloaded_zip.extractall(path=f"{instance_dir}{repo_name}-{download_ver}/")
+                print("unzip successful")
+                os.remove(repo_filename)
+                print("deleting zip sucessful")
     elif ".dmg" in repo_filename:
         exit(f".dmg installations are not supported, install the OpenTTD.app manually into {instance_dir}{repo_name}-{download_ver} or use a repository with .zip files instead")
     print("installation successful")
