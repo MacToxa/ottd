@@ -31,7 +31,7 @@
     - ⏳ Automated MIDI playback setup for OpenTTD for linux distros
     - ❌ Updater for all of the project's files with options for either releases or cloning from upstream
 ### Installation instructions
-```
+```bash
 git clone https://github.com/MacToxa/ottd
 # you might have to create a virtual environment
 pip install requests toml
