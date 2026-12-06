@@ -198,8 +198,11 @@ if args.sync:
         print("Creating cache file")
         with open("repository_cache.toml", "w") as create_file:
             pass
-    for repo in repos:
-        repository_sync(repo)
+    if args.sync not in repos:
+        for repo in repos:
+            repository_sync(repo)
+    else:
+        repository_sync(args.sync)
 
 if args.version:
     print("                                       OTTD 1.0")
