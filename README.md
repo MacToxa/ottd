@@ -4,6 +4,7 @@
 - Windows: ❌ (coming soon)
 - macOS: ⏳ (partial, some things work but most features do not fully work because of permission shenanigans)
 - Linux: ✅
+### No builds are available for now, however you can clone the repository and run it locally instead (scroll down for instructions)
 ### Planned features:
 ```
 ✅ - complete
@@ -29,3 +30,11 @@
 - ⏳ An automated setup and updater script
     - ⏳ Automated MIDI playback setup for OpenTTD for linux distros
     - ❌ Updater for all of the project's files with options for either releases or cloning from upstream
+### Installation instructions
+```
+git clone https://github.com/MacToxa/ottd
+# you might have to create a virtual environment
+pip install requests toml
+cd ottd
+python ottd.py
+```
