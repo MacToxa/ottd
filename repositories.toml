@@ -1,6 +1,8 @@
 [openttd]
-name = "openttd"
-base_url = "https://cdn.openttd.org/openttd-releases/"
+name = "openttd" # name of the repository that is used in displaying versions, for example (the category name is still used for requesting downloads)
+type = "cdn" # the type of the repository; supported formats include "cdn", "github", and "nosync" [UNUSED]
+model = "standard" # the release model for the versions; do "rolling" for something that should be kept up to date, like nightlies, and "standard" for everything else [UNUSED]
+base_url = "https://cdn.openttd.org/openttd-releases/" # the base url used for syncing and fetching; should be the cdn folder or github releases
 url_linux = "https://cdn.openttd.org/openttd-releases/{ver}/openttd-{ver}-linux-generic-amd64.tar.xz"
 filename_linux = "openttd-{ver}-linux-generic-amd64.tar.xz"
 url_darwin = "https://cdn.openttd.org/openttd-releases/{ver}/openttd-{ver}-macos-universal.zip"
@@ -8,12 +10,14 @@ filename_darwin = "openttd-{ver}-macos-universal.zip"
 
 [citymania]
 name = "citymania"
+type = "github"
+model = "standard"
 url_linux = "https://citymania.org/static/files/client/citymania-client-{ver}-linux-generic-amd64.tar.xz"
 filename_linux = "citymania-client-{ver}-linux-generic-amd64.tar.xz"
-verified = []
 
 [jgrpp]
 name = "jgrpp"
+type = "github"
+model = "standard"
 url_linux = "https://github.com/JGRennison/OpenTTD-patches/releases/download/jgrpp-{ver}/openttd-jgrpp-{ver}-linux-generic-amd64.tar.xz"
 filename_linux = "openttd-jgrpp-{ver}-linux-generic-amd64.tar.xz"
-verified = []

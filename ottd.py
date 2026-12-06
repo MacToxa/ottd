@@ -110,7 +110,7 @@ def repository_sync(repo: str):
         toml.dump(repository_cache, cache_file)
     print(f"Synced {repos[repo]["name"]}")
 
-def download_openttd():
+def download_openttd(): # add hash checking
     net.download(repo_url)
     if ".xz" in repo_filename:
         with tarfile.open(repo_filename, "r:xz") as downloaded_tar:
