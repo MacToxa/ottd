@@ -1,0 +1,4 @@
+[general]
+portable_mode = false # default = false
+
+[paths]

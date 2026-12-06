@@ -1,10 +1,10 @@
 [openttd]
 name = "openttd"
+base_url = "https://cdn.openttd.org/openttd-releases/"
 url_linux = "https://cdn.openttd.org/openttd-releases/{ver}/openttd-{ver}-linux-generic-amd64.tar.xz"
 filename_linux = "openttd-{ver}-linux-generic-amd64.tar.xz"
 url_darwin = "https://cdn.openttd.org/openttd-releases/{ver}/openttd-{ver}-macos-universal.zip"
 filename_darwin = "openttd-{ver}-macos-universal.zip"
-verified = ["15.3", "14.1"]
 
 [citymania]
 name = "citymania"

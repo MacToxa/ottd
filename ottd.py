@@ -4,6 +4,7 @@ import pathlib
 import shutil
 import toml
 import platform
+import requests
 # unarchivers
 import tarfile
 import zipfile
@@ -19,12 +20,19 @@ parser.add_argument("-L", "--launch", help="Launch OpenTTD versions; use the rep
 parser.add_argument("-U", "--uninstall", help="Remove installed OpenTTD versions; use the repository-version format")
 parser.add_argument("-V", "--versions", action="store_true", help="List installed OpenTTD versions")
 parser.add_argument("-Vv", "--version", action="store_true", help="Show the version and feature information")
-parser.add_argument("-S", "--search", help="Fetch information on OpenTTD versions; use the repository-version format")
 parser.add_argument("-R", "--repositories", action="store_true", help="List the available repositories and the versions they contain for sure")
+parser.add_argument("-F", "--fetch", help="Fetch information on OpenTTD versions; use the repository-version format")
+parser.add_argument("-S", "--sync", nargs="?", const=True, help="Fetch the available versions for available repositories, or a specific one")
 parser.add_argument("--setup", action="store_true", help="Set up everything")
 parser.add_argument("--update", action="store_true", help="Update everything")
 args = parser.parse_args()
 
+with open("config.toml", "r") as config_file:
+    config = toml.load(config_file)
+try:
+    with open("repository_cache.toml", "r") as cache_file:
+        repository_cache = toml.load(cache_file)
+except FileNotFoundError: print(f"No repository cache file found: run --sync")
 
 # friendly reminder to myself to replace every variable fully
 curr_repo = None
@@ -38,7 +46,7 @@ with open("repositories.toml", "r") as repos_file:
             repo_name = repos[curr_repo]["name"]
             repo_url = repos[curr_repo][f"url_{platform.system().lower()}"].format(ver = download_ver)
             repo_filename = repos[curr_repo][f"filename_{platform.system().lower()}"].format(ver = download_ver)
-            repo_verified = repos[curr_repo]["verified"]
+            repo_verified = repository_cache[curr_repo]["verified"]
         except IndexError:
             exit("Download argument only supports this format: repo-version")
 
@@ -68,10 +76,39 @@ def repository_scan(printing=False):
         for repo in repos:
             try: print(f" - {repos[repo]["name"]} ({repos[repo][f"url_{platform.system().lower()}"]})")
             except KeyError: print(f" - {repos[repo]["name"]} (repository not available for this system)")
-            for ver in repos[repo]["verified"]:
-                print(f"  * {ver}")
+            try:
+                for ver in repository_cache[repo]["verified"]:
+                    print(f"  * {ver}")
+            except KeyError: print(f"  * {repos[repo]["name"]} does not support automatic syncing; you might have to add verified versions manually")
     else: 
         return repos
+
+def repository_sync(repo: str):
+    # get the index.html
+    print(f"Requesting {repos[repo]["name"]}")
+    try: repo_index = str(requests.get(repos[repo]["base_url"]).content)
+    except KeyError: print(f"{repos[repo]["name"]} does not support syncing; skipping over this repo"); return
+    print(f"Indexing {repos[repo]["name"]}")
+    repo_index = repo_index.split('"')
+    # strip html elements from the index.html
+    for i, x in enumerate(repo_index):
+        if "href=" in x:
+            del repo_index[i]
+    repo_index = repo_index[repo_index.index("../"):]
+    del repo_index[0]
+    repo_index = repo_index[:repo_index.index(next(x for x in repo_index if "</a>" in x))]
+    print(f"Registering the available versions for {repos[repo]["name"]}")
+    # strip hyperlinks that are not folders
+    repo_vers = repo_index
+    repo_vers = [x.strip("/") for x in repo_vers if "/" in x]
+    print(f"Caching the results")
+    with open("repository_cache.toml", "r") as cache_file:
+        repository_cache = toml.load(cache_file)
+    repository_cache.setdefault(repo, {})["verified"] = repo_vers
+    repository_cache.setdefault(repo, {})["index"] = repo_index
+    with open("repository_cache.toml", "w") as cache_file:
+        toml.dump(repository_cache, cache_file)
+    print(f"Synced {repos[repo]["name"]}")
 
 def download_openttd():
     net.download(repo_url)
@@ -97,7 +134,7 @@ if args.download != None and f"{repo_name}-{download_ver}" not in version_scan()
     if download_ver in repo_verified:
         download_openttd()
     else:
-        print("The file has not been verified to exist")
+        print("The file has not been verified to exist, sync your repo or fetch the version data to verify")
         response = input("Try to download? (y/n) ")
         if response == "y" or response == "Y":
             download_openttd()
@@ -133,6 +170,14 @@ if args.uninstall != None:
         print("Version not found")
     else:
         print("Version uninstalled successfully")
+
+if args.sync:
+    if not os.path.exists("repository_cache.toml"):
+        print("Creating cache file")
+        with open("repository_cache.toml", "w") as create_file:
+            pass
+    for repo in repos:
+        repository_sync(repo)
 
 if args.version:
     print("                                       OTTD 1.0")
