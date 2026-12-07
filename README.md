@@ -15,6 +15,7 @@
 ⭕️ - current limitations
 ```
 
+<!--features-->
 - ✅ Downloading and installing OpenTTD official and community-made versions
     - 📖 Uses either curl or wget for downloading (depending on which one is installed)
     - 📖 Supports tar.xz and zip formats for installing
@@ -30,6 +31,8 @@
 - ⏳ An automated setup and updater script
     - ⏳ Automated MIDI playback setup for OpenTTD for linux distros
     - ❌ Updater for all of the project's files with options for either releases or cloning from upstream
+<!--features_end-->
+
 ### Installation instructions
 ```bash
 git clone https://github.com/MacToxa/ottd

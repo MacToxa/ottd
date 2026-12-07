@@ -34,7 +34,6 @@ try:
         repository_cache = toml.load(cache_file)
 except FileNotFoundError: print(f"No repository cache file found: run --sync")
 
-# friendly reminder to myself to replace every variable fully
 curr_repo = None
 download_ver = None
 with open("repositories.toml", "r") as repos_file:
@@ -163,7 +162,7 @@ if args.download != None and f"{repo_name}-{download_ver}" not in version_scan()
 elif args.download != None and f"{repo_name}-{download_ver}" in version_scan():
     print("Version already downloaded")
 
-if args.launch != None: # replace os.system with cmd.run_shell
+if args.launch != None:
     if platform.system().lower() == "linux":
         print(cmd.run_shell(f"{instance_dir}{args.launch}/openttd")) # add support for adding arguments to openttd launches
     elif platform.system().lower() == "darwin":
@@ -205,16 +204,12 @@ if args.sync:
         repository_sync(args.sync)
 
 if args.version:
-    print("                                       OTTD 1.0")
-    print()
-    print("                                       Features:")
-    print("""                   (planned features are denoted by an asterisk)
-
-    - Downloading and installing OpenTTD official and community-made versions
-    - Launching OpenTTD versions
-    - Uninstalling OpenTTD versions
-    * Instancing OpenTTD options and BaNaNaS content
-    * Providing a configuration file for custom repositories
-    * Browsing BaNaNaS and managing its content through the terminal
-    * Fetching information on OpenTTD versions (their changelog for example)
-    """) # make this fetch the info from the readme
+    with open("README.md") as readme:
+        features = readme.read()
+        features = features.split("<!--features-->")[1]
+        features = features.split("<!--features_end-->")[0]
+        print("                                       OTTD 1.0")
+        print()
+        print("                                       Features:")
+        print("                      (current limitations are denoted by a ⭕️)")
+        print(features)
