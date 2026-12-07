@@ -4,7 +4,7 @@
 - Windows: ❌ (coming soon)
 - macOS: ⏳ (partial, some things work but most features do not fully work because of permission shenanigans)
 - Linux: ✅
-### No builds are available for now, however you can clone the repository and run it locally instead (scroll down for instructions)
+### No builds are available for now, however you can clone the repository and run the python scripts instead (scroll down for instructions)
 ### Planned features:
 ```
 ✅ - complete
