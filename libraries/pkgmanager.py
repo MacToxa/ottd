@@ -1,5 +1,7 @@
 import platform
+
 import cmd_handler as cmd
+
 
 def identify_os():
     global system

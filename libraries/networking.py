@@ -1,5 +1,7 @@
 import os
+
 from . import cmd_handler as cmd
+
 
 def download(url: str, path=None):
     if cmd.run_shell("wget") == FileNotFoundError:

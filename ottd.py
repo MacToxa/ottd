@@ -1,18 +1,23 @@
 import argparse
 import os
 import pathlib
-import shutil
-import toml
 import platform
-import requests
+import shutil
+
 # unarchivers
 import tarfile
 import zipfile
-# path variables
-from paths import * # IMPORTANT! implement nt paths too for windows compat
+
+import requests
+import toml
+
+import libraries.cmd_handler as cmd
+
 # libraries
 import libraries.networking as net
-import libraries.cmd_handler as cmd
+
+# path variables
+from paths import *  # IMPORTANT! implement nt paths too for windows compat
 
 parser = argparse.ArgumentParser()
 parser.add_argument("-D", "--download", help="Download OpenTTD versions; use the repository-version format")
@@ -32,7 +37,7 @@ with open("config.toml", "r") as config_file:
 try:
     with open("repository_cache.toml", "r") as cache_file:
         repository_cache = toml.load(cache_file)
-except FileNotFoundError: print(f"No repository cache file found: run --sync")
+except FileNotFoundError: print("No repository cache file found: run --sync")
 
 curr_repo = None
 download_ver = None
@@ -100,7 +105,7 @@ def repository_sync(repo: str):
     # strip hyperlinks that are not folders
     repo_vers = repo_index
     repo_vers = [x.strip("/") for x in repo_vers if "/" in x]
-    print(f"Caching the results")
+    print("Caching the results")
     with open("repository_cache.toml", "r") as cache_file:
         repository_cache = toml.load(cache_file)
     repository_cache.setdefault(repo, {})["verified"] = repo_vers

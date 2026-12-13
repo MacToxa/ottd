@@ -1,6 +1,5 @@
 import os
 import pwd
-import pathlib
 
 real_user = os.environ.get("SUDO_USER") 
 

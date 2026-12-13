@@ -1,9 +1,11 @@
-import os
 import argparse
-import libraries.pkgmanager as pkg
+import os
+
 import libraries.networking as net
+import libraries.pkgmanager as pkg
+
 # path variables
-from paths import soundfont_dir, soundfont_path, soundfont_license_path
+from paths import soundfont_dir, soundfont_license_path, soundfont_path
 
 # updater variables
 soundfont_link = "https://github.com/mactoxa/ottd/raw/refs/heads/main/soundfont/GeneralUser-GS.sf2"
