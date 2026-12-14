@@ -22,7 +22,6 @@
 - ✅ Launching OpenTTD versions
     - ⭕️ Currently does not work on macOS
 - ✅ Uninstalling OpenTTD versions
-    - ⭕️ Currently does not work on macOS
 - ❌ Instancing OpenTTD options and BaNaNaS content
 - ✅ Providing a configuration file for custom repositories
 - ❌ Browsing BaNaNaS and managing its content through the terminal
