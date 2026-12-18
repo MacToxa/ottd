@@ -17,10 +17,11 @@ parser.add_argument("--update", action="store_true", help="Update everything")
 args = parser.parse_args()
 
 if args.setup:
-    if pkg.pkg_download("timidity++") == True:
-        print("OTTD: Installed timidity")
-    else:
-        exit("OTTD: Failed to install timidity")
+    if pkg.identify_os() == "arch":
+        if pkg.download("timidity++") == True:
+            print("OTTD: Installed timidity")
+        else:
+            exit("OTTD: Failed to install timidity")
     
     if not os.path.exists(soundfont_path):
         if net.download(soundfont_link, soundfont_dir):
