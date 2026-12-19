@@ -118,11 +118,14 @@ def download_openttd(): # add hash checking
     net.download(repo_url)
     if ".xz" in repo_filename:
         with tarfile.open(repo_filename, "r:xz") as downloaded_tar:
-            dir = False
+            layered_tar = False
+            macos_app = False
             for file in downloaded_tar.getmembers():
                 if file.is_dir() and ".app" not in str(file):
-                    dir = True
-            if dir:
+                    layered_tar = True
+                if ".app" in str(file):
+                    macos_app = True
+            if layered_tar:
                 downloaded_tar.extractall(path=instance_dir)
                 print("untar successful")
                 os.remove(repo_filename)
@@ -134,13 +137,19 @@ def download_openttd(): # add hash checking
                 print("untar successful")
                 os.remove(repo_filename)
                 print("deleting tar sucessful")
+            if macos_app:
+                cmd.run_shell(f"xattr -dr com.apple.quarantine {instance_dir}{repo_name}-{download_ver}OpenTTD.app")
+                cmd.run_shell(f"chmod +x {instance_dir}{repo_name}-{download_ver}OpenTTD.app/Contents/MacOS/openttd")
+                print("fixed macOS permission issues")
     elif ".zip" in repo_filename:
         with zipfile.ZipFile(repo_filename) as downloaded_zip:
-            dir = False
+            layered_zip = False
             for file in downloaded_zip.infolist():
                 if file.is_dir() and ".app" not in str(file):
-                    dir = True
-            if dir:
+                    layered_zip = True
+                if ".app" in str(file):
+                    macos_app = True
+            if layered_zip:
                 downloaded_zip.extractall(path=instance_dir)
                 print("unzip successful")
                 os.remove(repo_filename)
@@ -152,6 +161,11 @@ def download_openttd(): # add hash checking
                 print("unzip successful")
                 os.remove(repo_filename)
                 print("deleting zip sucessful")
+            if macos_app:
+                cmd.run_shell(f"xattr -dr com.apple.quarantine {instance_dir}{repo_name}-{download_ver}/OpenTTD.app")
+                cmd.run_shell(f"chmod +x {instance_dir}{repo_name}-{download_ver}/OpenTTD.app/Contents/MacOS/openttd")
+                print("fixed macOS permission issues")
+
     elif ".dmg" in repo_filename:
         exit(f".dmg installations are not supported, install the OpenTTD.app manually into {instance_dir}{repo_name}-{download_ver} or use a repository with .zip files instead")
     print("installation successful")
@@ -171,7 +185,7 @@ if args.launch != None:
     if platform.system().lower() == "linux":
         print(cmd.run_shell(f"{instance_dir}{args.launch}/openttd")) # add support for adding arguments to openttd launches
     elif platform.system().lower() == "darwin":
-        print(cmd.run_shell(f"{instance_dir}{args.launch}/OpenTTD.app")) # currently does not work because of mac permission shenanigans
+        print(cmd.run_shell(f"{instance_dir}{args.launch}/OpenTTD.app/Contents/MacOS/openttd")) # currently does not work because of mac permission shenanigans
 
 if args.versions:
     version_scan(True)

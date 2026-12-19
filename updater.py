@@ -1,6 +1,7 @@
 import argparse
 import os
 
+import libraries.cmd_handler as cmd
 import libraries.networking as net
 import libraries.pkgmanager as pkg
 
@@ -12,17 +13,25 @@ soundfont_link = "https://github.com/mactoxa/ottd/raw/refs/heads/main/soundfont/
 soundfont_license_link = "https://github.com/mactoxa/ottd/raw/refs/heads/main/soundfont/LICENSE.txt"
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--setup", action="store_true", help="Set up everything")
+parser.add_argument("--setup", help="Set up everything (accepts either build, download, or only-openttd)")
 parser.add_argument("--update", action="store_true", help="Update everything")
 args = parser.parse_args()
 
 if args.setup:
+    if args.setup == "build":
+        python_cmd = None
+        try:
+            if cmd.run_shell("python"):
+                python_cmd = "python"
+            if cmd.run_shell("python3"):
+                python_cmd = "python3"
+        except FileNotFoundError: pass
+        if python_cmd == None: exit("Python is not installed, install it before attempting to build")
     if pkg.identify_os() == "arch":
         if pkg.download("timidity++") == True:
             print("OTTD: Installed timidity")
         else:
             exit("OTTD: Failed to install timidity")
-    
     if not os.path.exists(soundfont_path):
         if net.download(soundfont_link, soundfont_dir):
             print("OTTD: Soundfont download successful")

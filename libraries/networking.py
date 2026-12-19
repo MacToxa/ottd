@@ -4,11 +4,12 @@ from . import cmd_handler as cmd
 
 
 def download(url: str, path=None):
-    if cmd.run_shell("wget") == FileNotFoundError:
+    try: 
+        cmd.run_shell("wget")
+        wget_download(url, path)
+    except FileNotFoundError:
         print("Falling back to curl: wget not in PATH")
         curl_download(url, path)
-    else:
-        wget_download(url, path)
 
 def wget_download(url: str, path=None):
     if path != None:
