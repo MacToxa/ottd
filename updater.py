@@ -1,5 +1,6 @@
 import argparse
 import os
+import sys
 
 import libraries.cmd_handler as cmd
 import libraries.networking as net
@@ -26,17 +27,17 @@ if args.setup:
             if cmd.run_shell("python3"):
                 python_cmd = "python3"
         except FileNotFoundError: pass
-        if python_cmd == None: exit("Python is not installed, install it before attempting to build")
+        if python_cmd == None: sys.exit("Python is not installed, install it before attempting to build")
     if pkg.identify_os() == "arch":
         if pkg.download("timidity++") == True:
             print("OTTD: Installed timidity")
         else:
-            exit("OTTD: Failed to install timidity")
+            sys.exit("OTTD: Failed to install timidity")
     if not os.path.exists(soundfont_path):
         if net.download(soundfont_link, soundfont_dir):
             print("OTTD: Soundfont download successful")
         else:
-            exit("OTTD: Soundfont download failed")
+            sys.exit("OTTD: Soundfont download failed")
     else:
         print("OTTD: Soundfont already exists")
     
@@ -44,6 +45,6 @@ if args.setup:
         if net.download(soundfont_license_link, soundfont_license_path):
             print("OTTD: Soundfont license download successful")
         else:
-            exit("OTTD: Soundfont license download failed")
+            sys.exit("OTTD: Soundfont license download failed")
     else:
         print("OTTD: Soundfont license already exists")

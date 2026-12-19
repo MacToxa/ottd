@@ -3,6 +3,7 @@ import os
 import pathlib
 import platform
 import shutil
+import sys
 
 # unarchivers
 import tarfile
@@ -52,7 +53,7 @@ with open("repositories.toml", "r") as repos_file:
             repo_filename = repos[curr_repo][f"filename_{platform.system().lower()}"].format(ver = download_ver)
             repo_verified = repository_cache[curr_repo]["verified"]
         except IndexError:
-            exit("Download argument only supports this format: repo-version")
+            sys.exit("Download argument only supports this format: repo-version")
 
 def version_scan(printing=False):
     versions = []
@@ -130,7 +131,7 @@ def download_openttd(): # add hash checking
                 print("untar successful")
                 os.remove(repo_filename)
                 print("deleting tar sucessful")
-                os.rename(f"{instance_dir}{repo_filename.strip(".tar.xz")}", f"{instance_dir}{repo_name}-{download_ver}")
+                os.rename(f"{instance_dir}{repo_filename.strip(".tar.xz")}", f"{instance_dir}{repo_name}-{download_ver}")  # noqa: B005
                 print("folder rename successful")
             else:
                 downloaded_tar.extractall(path=f"{instance_dir}{repo_name}-{download_ver}/")
@@ -167,7 +168,7 @@ def download_openttd(): # add hash checking
                 print("fixed macOS permission issues")
 
     elif ".dmg" in repo_filename:
-        exit(f".dmg installations are not supported, install the OpenTTD.app manually into {instance_dir}{repo_name}-{download_ver} or use a repository with .zip files instead")
+        sys.exit(f".dmg installations are not supported, install the OpenTTD.app manually into {instance_dir}{repo_name}-{download_ver} or use a repository with .zip files instead")
     print("installation successful")
 
 if args.download != None and f"{repo_name}-{download_ver}" not in version_scan():

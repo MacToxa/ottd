@@ -1,4 +1,5 @@
 import os
+import sys
 
 from . import cmd_handler as cmd
 
@@ -19,18 +20,18 @@ def wget_download(url: str, path=None):
         if "saved" in wget:
             print("download successful")
         else:
-            exit("download failed")
+            sys.exit("download failed")
 
 def curl_download(url: str, path=None):
     if path != None:
         curl = cmd.run_shell(f"curl -L -o {path} {url}")
     else:
-        curl = cmd.run_shell(f"curl -L -O {url}")
+        curl = cmd.run_shell(f"curl -L -O {url}")  # noqa: F841
         filename = url.split("/")[-1]
         try:
             if os.path.getsize(filename) > 0:
                 print("download successful")
             else:
-                exit("download failed")
+                sys.exit("download failed")
         except FileNotFoundError:
-            exit("download failed")
+            sys.exit("download failed")
