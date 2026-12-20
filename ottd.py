@@ -26,12 +26,18 @@ parser.add_argument("-L", "--launch", help="Launch OpenTTD versions; use the rep
 parser.add_argument("-U", "--uninstall", help="Remove installed OpenTTD versions; use the repository-version format")
 parser.add_argument("-V", "--versions", action="store_true", help="List installed OpenTTD versions")
 parser.add_argument("-Vv", "--version", action="store_true", help="Show the version and feature information")
-parser.add_argument("-R", "--repositories", action="store_true", help="List the available repositories and the versions they contain for sure")
+parser.add_argument("-R", "--repositories", action="store_true", help="List the available repositories and their information")
+parser.add_argument("-Rv", "--repositories-verbose", action="store_true", help="List the available repositories and the versions they contain for sure")
 parser.add_argument("-F", "--fetch", help="Fetch information on OpenTTD versions; use the repository-version format")
 parser.add_argument("-S", "--sync", nargs="?", const=True, help="Fetch the available versions for available repositories, or a specific one")
 parser.add_argument("--setup", action="store_true", help="Set up everything")
 parser.add_argument("--update", action="store_true", help="Update everything")
 args = parser.parse_args()
+
+supported_extensions = {
+    ".zip",
+    ".tar.xz"
+}
 
 with open("config.toml", "r") as config_file:
     config = toml.load(config_file)
@@ -79,16 +85,43 @@ def version_scan(printing=False):
     else: 
         return versions
 
-def repository_scan(printing=False):
+def repository_scan(printing=False, verbose=False):
     if printing:
         print("Configured repositories:")
         for repo in repos:
-            try: print(f" - {repos[repo]["name"]} ({repos[repo][f"url_{platform.system().lower()}"]})")
-            except KeyError: print(f" - {repos[repo]["name"]} (repository not available for this system)")
-            try:
-                for ver in repository_cache[repo]["verified"]:
-                    print(f"  * {ver}")
-            except KeyError: print(f"  * {repos[repo]["name"]} does not support automatic syncing; you might have to add verified versions manually")
+            if verbose:
+                try: print(f" - {repos[repo]["name"]} ({repos[repo][f"url_{platform.system().lower()}"]})")
+                except KeyError: print(f" - {repos[repo]["name"]} (repository not available for this system)")
+                try:
+                    for ver in repository_cache[repo]["verified"]:
+                        print(f"  * {ver}")
+                except KeyError: print(f"  * {repos[repo]["name"]} does not support automatic syncing; you might have to add verified versions manually")
+            else:
+                print(f" - {repos[repo]["name"]}")
+                try: 
+                    if repos[repo]["type"] != "nosync":
+                        print("   ✅ Supports syncing")
+                    else: 
+                        print("   ❌ Doesn't support syncing")
+                    try: 
+                        if repos[repo][f"url_{platform.system().lower()}"]:
+                            print("   ✅ Available for this OS")
+                    except KeyError: 
+                        print("   ❌ Unavailable for this OS")
+                    if repos[repo]["model"] != "rolling":
+                        print("   ✅ All versions are available")
+                    else:
+                        print("   ❌ Only the latest version is available")
+                    installation = False
+                    for extension in supported_extensions:
+                        if extension in repos[repo][f"filename_{platform.system().lower()}"]:
+                            installation = True
+                            break 
+                    if installation:
+                        print("   ✅ Automatic installation supported")
+                    else:
+                        print("   ❌ Manual installation required")
+                except KeyError: continue
     else: 
         return repos
 
@@ -110,16 +143,15 @@ def repository_sync(repo: str):
     # strip hyperlinks that are not folders
     repo_vers = repo_index
     repo_vers = [x.strip("/") for x in repo_vers if "/" in x]
+    # writing the results
     print("Caching the results")
-    with open("repository_cache.toml", "r") as cache_file:
-        repository_cache = toml.load(cache_file)
     repository_cache.setdefault(repo, {})["verified"] = repo_vers
     repository_cache.setdefault(repo, {})["index"] = repo_index
     with open("repository_cache.toml", "w") as cache_file:
         toml.dump(repository_cache, cache_file)
     print(f"Synced {repos[repo]["name"]}")
 
-def download_openttd(): # add hash checking
+def download_openttd(): # add hash checking, rework the entire script
     net.download(repo_url)
     if ".xz" in repo_filename:
         with tarfile.open(repo_filename, "r:xz") as downloaded_tar:
@@ -189,16 +221,22 @@ elif args.download != None and f"{repo_name}-{download_ver}" in version_scan():
     print("Version already downloaded")
 
 if args.launch != None:
-    if platform.system().lower() == "linux":
-        print(cmd.run_shell(f"{instance_dir}{args.launch}/openttd")) # add support for adding arguments to openttd launches
-    elif platform.system().lower() == "darwin":
-        print(cmd.run_shell(f"{instance_dir}{args.launch}/OpenTTD.app/Contents/MacOS/openttd")) # currently does not work because of mac permission shenanigans
+    try: 
+        if platform.system().lower() == "linux":
+            print(cmd.run_shell(f"{instance_dir}{args.launch}/openttd {config["launch"]["default_args"]}"))
+        elif platform.system().lower() == "darwin":
+            print(cmd.run_shell(f"{instance_dir}{args.launch}/OpenTTD.app/Contents/MacOS/openttd {config["launch"]["default_args"]}"))
+    except FileNotFoundError:
+        sys.exit("Version not found")
 
 if args.versions:
-    version_scan(True)
+    version_scan(printing=True)
 
 if args.repositories:
-    repository_scan(True)
+    repository_scan(printing=True)
+
+if args.repositories_verbose:
+    repository_scan(printing=True, verbose=True)
 
 if args.setup:
     userinput = input("The setup script requires elevation. Do you want to run it? Y/N ")

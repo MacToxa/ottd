@@ -2,3 +2,6 @@
 portable_mode = false # default = false
 
 [paths]
+
+[launch]
+default_args = "" # args to provide to OpenTTD when launching

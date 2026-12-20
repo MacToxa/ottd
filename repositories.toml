@@ -17,6 +17,13 @@ filename_linux = "citymania-client-{ver}-linux-generic-amd64.tar.xz"
 url_darwin = "https://citymania.org/static/files/client/citymania-client-{ver}-macos-universal.zip"
 filename_darwin = "citymania-client-{ver}-macos-universal.zip"
 
+[jgrpp]
+name = "jgrpp"
+type = "nosync"
+model = "standard"
+url_linux = "https://github.com/JGRennison/OpenTTD-patches/releases/download/jgrpp-{ver}/openttd-jgrpp-{ver}-linux-generic-amd64.tar.xz"
+filename_linux = "openttd-jgrpp-{ver}-linux-generic-amd64.tar.xz"
+
 [citymania-git]
 name = "citymania-git"
 type = "github"
@@ -26,5 +33,3 @@ model = "standard"
 name = "jgrpp-git"
 type = "github"
 model = "standard"
-url_linux = "https://github.com/JGRennison/OpenTTD-patches/releases/download/jgrpp-{ver}/openttd-jgrpp-{ver}-linux-generic-amd64.tar.xz"
-filename_linux = "openttd-jgrpp-{ver}-linux-generic-amd64.tar.xz"
