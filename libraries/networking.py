@@ -1,5 +1,8 @@
 import os
 import sys
+from pathlib import Path
+
+import requests
 
 from . import cmd_handler as cmd
 
@@ -35,3 +38,41 @@ def curl_download(url: str, path=None):
                 sys.exit("download failed")
         except FileNotFoundError:
             sys.exit("download failed")
+def github_download(excluded_paths: set, repo:str, branch:str, destination:str):
+    API = f"https://api.github.com/repos/{repo}/git/trees/{branch}"
+
+    request = requests.get(API, params={"recursive": "1"})
+    request.raise_for_status()
+
+    tree = request.json()["tree"]
+
+    def excluded(path):
+        parts = Path(path).parts
+
+        for pattern in excluded_paths:
+            if "/" in pattern:
+                if path == pattern or path.startswith(pattern + "/"):
+                    return True
+            elif pattern in parts:
+                return True
+        return False
+
+    for item in tree:
+        if item["type"] != "blob":
+            continue
+
+        output_path = item["path"]
+
+        if excluded(output_path):
+            continue
+
+        output = destination / output_path
+        output.parent.mkdir(parents=True, exist_ok=True)
+
+        result = requests.get(f"https://raw.githubusercontent.com/{repo}/{branch}/{output_path}")
+        result.raise_for_status()
+
+        output.write_bytes(result.content)
+        print(f"OTTD: Downloaded: {output_path}")
+
+    print("OTTD: App download complete")

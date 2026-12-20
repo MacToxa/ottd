@@ -11,10 +11,10 @@ import zipfile
 
 import requests
 import toml
-
-import libraries.cmd_handler as cmd
+from github import Github
 
 # libraries
+import libraries.cmd_handler as cmd
 import libraries.networking as net
 
 # path variables
@@ -51,7 +51,11 @@ with open("repositories.toml", "r") as repos_file:
             repo_name = repos[curr_repo]["name"]
             repo_url = repos[curr_repo][f"url_{platform.system().lower()}"].format(ver = download_ver)
             repo_filename = repos[curr_repo][f"filename_{platform.system().lower()}"].format(ver = download_ver)
-            repo_verified = repository_cache[curr_repo]["verified"]
+            repo_type = repos[curr_repo]["type"]
+            repo_model = repos[curr_repo]["model"]
+            if repo_type != "nosync":
+                try: repo_verified = repository_cache[curr_repo]["verified"]
+                except KeyError: print(f"Available versions aren't cached for this repo: run --sync {repo_name}")
         except IndexError:
             sys.exit("Download argument only supports this format: repo-version")
 
@@ -172,13 +176,15 @@ def download_openttd(): # add hash checking
     print("installation successful")
 
 if args.download != None and f"{repo_name}-{download_ver}" not in version_scan():
-    if download_ver in repo_verified:
-        download_openttd()
-    else:
-        print("The file has not been verified to exist, sync your repo or fetch the version data to verify")
-        response = input("Try to download? (y/n) ")
-        if response == "y" or response == "Y":
+    if repo_type != "nosync":
+        if download_ver in repo_verified:
             download_openttd()
+        else:
+            print("The file has not been verified to exist, sync your repo or fetch the version data to verify")
+            response = input("Try to download? (y/n) ")
+            if response == "y" or response == "Y":
+                download_openttd()
+    else: download_openttd()
 elif args.download != None and f"{repo_name}-{download_ver}" in version_scan():
     print("Version already downloaded")
 
