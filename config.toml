@@ -1,7 +1,15 @@
 [general]
-portable_mode = false # default = false
+# default = false
+portable_mode = false
+
+[network]
+# default = false
+offline_mode = false # master toggle for all connections
+# default = true
+auto_sync = true # if the app should automatically sync the targetted repository before downloading a new OpenTTD version
 
 [paths]
 
 [launch]
+# default = ""
 default_args = "" # args to provide to OpenTTD when launching

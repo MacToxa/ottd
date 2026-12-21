@@ -101,6 +101,11 @@ def repository_scan(printing=False, verbose=False):
                 try: 
                     if repos[repo]["type"] != "nosync":
                         print("   ✅ Supports syncing")
+                    elif repos[repo]["model"] == "rolling":
+                        if repos[repo]["type"] != "nosync":
+                            print("   🟨 Requires syncing")
+                        else:
+                            print("   ⭕️ Should require syncing, but doesn't (may be unreliable)")
                     else: 
                         print("   ❌ Doesn't support syncing")
                     try: 
@@ -209,6 +214,8 @@ def download_openttd(): # add hash checking, rework the entire script
 
 if args.download != None and f"{repo_name}-{download_ver}" not in version_scan():
     if repo_type != "nosync":
+        if config["network"]["auto_sync"]:
+            repository_sync(repo_name)
         if download_ver in repo_verified:
             download_openttd()
         else:
