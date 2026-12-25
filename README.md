@@ -21,19 +21,21 @@
 - ✅ Uninstalling OpenTTD versions
     - ❌ Support for uninstalling them from the storage menu in settings (Mac) or the start menu (Windows/Linux)
 - ❌ Instancing OpenTTD options and BaNaNaS content
-- ✅ Configuration file for repositories
-    - ❌ A scripting language for the repository configuration file, allowing for finer control over which versions are fetched
 - ❌ Browsing BaNaNaS and managing its content through the terminal
-- ⏳ Fetching information on OpenTTD versions (their changelog for example)
+- ⏳ Repository system
+    - ✅ Configuration file for repositories
+        - ❌ A scripting language for the repository configuration file, allowing for finer control over which versions are fetched
     - ✅ CDN repositories (e.g. the official OpenTTD repo)
     - ⏳ GitHub repositories (e.g. jgrpp)
     - ❌ Fetching information on OpenTTD versions (i.e. their changelog)
-- ⏳ An automated setup and updater script
-    - ❌ Automated MIDI playback setup for linux
-    - ⏳ Updater for all of the project's files with options for either releases or cloning from upstream
-- ❌ Man file for Linux
-- ❌ Support for installing/updating from uv
-- ✅ Config file
+- ⏳ Publishing the app
+    - ⏳ An automated setup and updater script
+        - ❌ Automated MIDI playback setup for linux
+        - ⏳ Updater for all of the project's files with options for either releases or cloning from upstream
+    - ❌ Support for installing/updating from uv
+    - ❌ Man file for Linux
+- ✅ Config support
+    - ✅ Config file
     - ❌ Translation to other languages
     - ❌ Crowdin
 <!--features_end-->
