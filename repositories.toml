@@ -1,7 +1,7 @@
-format = "" # in the future, support the legacy format if a new one is invented
-
 [openttd]
+format = "" # support older repository file formats in the future
 name = "openttd" # should be the same as the name of the TOML category
+fancy_name = "OpenTTD" # the name used for spotlight on macos
 type = "cdn" # the type of the repository; supported formats include "cdn", "github", and "nosync" [UNUSED]
 model = "standard" # the release model for the versions; do "rolling" for something that should be kept up to date, like nightlies, and "standard" for everything else [UNUSED]
 base_url = "https://cdn.openttd.org/openttd-releases/" # the base url used for syncing and fetching; should be the cdn folder or github releases
@@ -12,6 +12,7 @@ filename_darwin = "openttd-{ver}-macos-universal.zip"
 
 [openttd_nightly]
 name = "openttd_nightly"
+fancy_name = "OpenTTD Nightly Build"
 type = "cdn"
 model = "rolling"
 base_url = "https://cdn.openttd.org/openttd-nightlies/2026/" # 2026 only
@@ -22,6 +23,7 @@ filename_darwin = "openttd-{latest}-macos-universal.zip"
 
 [citymania]
 name = "citymania"
+fancy_name = "CityMania"
 type = "nosync"
 model = "standard"
 url_linux = "https://citymania.org/static/files/client/citymania-client-{ver}-linux-generic-amd64.tar.xz"
@@ -31,6 +33,7 @@ filename_darwin = "citymania-client-{ver}-macos-universal.zip"
 
 [jgrpp]
 name = "jgrpp"
+fancy_name = "JGR Patch Pack"
 type = "nosync"
 model = "standard"
 url_linux = "https://github.com/JGRennison/OpenTTD-patches/releases/download/jgrpp-{ver}/openttd-jgrpp-{ver}-linux-generic-amd64.tar.xz"

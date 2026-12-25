@@ -62,8 +62,20 @@ with open("repositories.toml", "r") as repos_file:
             if repo_type != "nosync":
                 try: repo_verified = repository_cache[curr_repo]["verified"]
                 except KeyError: print(f"Available versions aren't cached for this repo: run --sync {repo_name}")
+            try:
+                repo_fancyname = repos[curr_repo]["fancy_name"]
+            except KeyError:
+                repo_fancyname = repos[curr_repo]["name"]
         except IndexError:
             sys.exit("Download argument only supports this format: repo-version")
+    if args.launch != None:
+        curr_repo = str(args.launch).split("-", 1)[0]
+        launch_ver = str(args.launch).split("-", 1)[1]
+        repo_name = repos[curr_repo]["name"]
+        try:
+            repo_fancyname = repos[curr_repo]["fancy_name"]
+        except KeyError:
+            repo_fancyname = repos[curr_repo]["name"]
 
 def version_scan(printing=False):
     versions = []
@@ -158,10 +170,10 @@ def repository_sync(repo: str):
 
 def download_openttd(): # add hash checking, rework the entire script
     net.download(repo_url)
+    macos_app = False
     if ".xz" in repo_filename:
         with tarfile.open(repo_filename, "r:xz") as downloaded_tar:
             layered_tar = False
-            macos_app = False
             for file in downloaded_tar.getmembers():
                 if file.is_dir() and ".app" not in str(file):
                     layered_tar = True
@@ -179,10 +191,6 @@ def download_openttd(): # add hash checking, rework the entire script
                 print("untar successful")
                 os.remove(repo_filename)
                 print("deleting tar sucessful")
-            if macos_app:
-                cmd.run_shell(f"xattr -dr com.apple.quarantine {instance_dir}{repo_name}-{download_ver}OpenTTD.app")
-                cmd.run_shell(f"chmod +x {instance_dir}{repo_name}-{download_ver}OpenTTD.app/Contents/MacOS/openttd")
-                print("fixed macOS permission issues")
     elif ".zip" in repo_filename:
         with zipfile.ZipFile(repo_filename) as downloaded_zip:
             layered_zip = False
@@ -203,13 +211,18 @@ def download_openttd(): # add hash checking, rework the entire script
                 print("unzip successful")
                 os.remove(repo_filename)
                 print("deleting zip sucessful")
-            if macos_app:
-                cmd.run_shell(f"xattr -dr com.apple.quarantine {instance_dir}{repo_name}-{download_ver}/OpenTTD.app")
-                cmd.run_shell(f"chmod +x {instance_dir}{repo_name}-{download_ver}/OpenTTD.app/Contents/MacOS/openttd")
-                print("fixed macOS permission issues")
-
     elif ".dmg" in repo_filename:
         sys.exit(f".dmg installations are not supported, install the OpenTTD.app manually into {instance_dir}{repo_name}-{download_ver} or use a repository with .zip files instead")
+    
+    if macos_app:
+        cmd.run_shell(f"xattr -dr com.apple.quarantine {instance_dir}{repo_name}-{download_ver}/OpenTTD.app")
+        cmd.run_shell(f"chmod +x {instance_dir}{repo_name}-{download_ver}/OpenTTD.app/Contents/MacOS/openttd")
+        print("fixed macOS permission issues")
+        app_path = pathlib.Path(instance_dir) / f"{repo_name}-{download_ver}" / "OpenTTD.app"
+        new_path = app_path.parent / f"{repo_fancyname} {download_ver}.app"
+        app_path.rename(new_path)
+        print("renamed the .app file")
+    
     print("installation successful")
 
 if args.download != None and f"{repo_name}-{download_ver}" not in version_scan():
@@ -232,7 +245,10 @@ if args.launch != None:
         if platform.system().lower() == "linux":
             print(cmd.run_shell(f"{instance_dir}{args.launch}/openttd {config["launch"]["default_args"]}"))
         elif platform.system().lower() == "darwin":
-            print(cmd.run_shell(f"{instance_dir}{args.launch}/OpenTTD.app/Contents/MacOS/openttd {config["launch"]["default_args"]}"))
+            try: 
+                print(cmd.run_shell(f"{instance_dir}{args.launch}/OpenTTD.app/Contents/MacOS/openttd {config["launch"]["default_args"]}"))
+            except FileNotFoundError:
+                print(cmd.run_shell(f'"{instance_dir}{args.launch}/{repo_fancyname} {launch_ver}.app/Contents/MacOS/openttd" {config["launch"]["default_args"]}'))
     except FileNotFoundError:
         sys.exit("Version not found")
 
