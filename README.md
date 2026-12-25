@@ -5,7 +5,7 @@
 - macOS: ✅
 - Linux: ✅
 ### No builds are available for now, however you can clone the repository and run the python scripts instead (scroll down for instructions)
-### Planned features:
+### Planned features (TO-DO list):
 ```
 ✅ - complete
 ⏳ - WIP
@@ -17,18 +17,25 @@
     - ✅ Support for zip & tar.xz archives
     - ❌ Support for automatic dmg installations
 - ✅ Launching OpenTTD versions
+    - ❌ Support for launching them from spotlight (Mac) or the start menu (Windows/Linux)
 - ✅ Uninstalling OpenTTD versions
+    - ❌ Support for uninstalling them from the storage menu in settings (Mac) or the start menu (Windows/Linux)
 - ❌ Instancing OpenTTD options and BaNaNaS content
 - ✅ Configuration file for repositories
-- ❌ A scripting language for the repository configuration file, allowing for finer control over which versions are fetched
+    - ❌ A scripting language for the repository configuration file, allowing for finer control over which versions are fetched
 - ❌ Browsing BaNaNaS and managing its content through the terminal
 - ⏳ Fetching information on OpenTTD versions (their changelog for example)
     - ✅ CDN repositories (e.g. the official OpenTTD repo)
     - ⏳ GitHub repositories (e.g. jgrpp)
     - ❌ Fetching information on OpenTTD versions (i.e. their changelog)
 - ⏳ An automated setup and updater script
-    - ⏳ Automated MIDI playback setup for linux
+    - ❌ Automated MIDI playback setup for linux
     - ⏳ Updater for all of the project's files with options for either releases or cloning from upstream
+- ❌ Man file for Linux
+- ❌ Support for installing/updating from uv
+- ✅ Config file
+    - ❌ Translation to other languages
+    - ❌ Crowdin
 <!--features_end-->
 
 ### Installation instructions
